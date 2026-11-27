@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sneha — From Adi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fdf8ef;
+      --card-ivory: #fffdf9;
+      --ink-brown: #3f2a1d;
+      --ink-muted: #785a46;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #fef6e4 0%, #fdf8ef 55%, #f9eedc 100%);
+      color: var(--ink-brown);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.35); }
+      50% { box-shadow: 0 0 0 14px rgba(217, 119, 6, 0); }
+    }
+
+    @keyframes bloomIn {
+      0% { opacity: 0; transform: scale(0.75) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    .pulse-seal {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    .bloom-in {
+      animation: bloomIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .fade-up-1 {
+      opacity: 0;
+      animation: fadeUp 0.7s ease-out 0.25s forwards;
+    }
+
+    .fade-up-2 {
+      opacity: 0;
+      animation: fadeUp 0.7s ease-out 0.5s forwards;
+    }
+
+    .fade-up-3 {
+      opacity: 0;
+      animation: fadeUp 0.7s ease-out 0.75s forwards;
+    }
+
+    .paper-grain {
+      background-image: radial-gradient(rgba(120, 90, 70, 0.045) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sound Toggle -->
+  <button id="soundToggle" type="button" aria-label="Toggle gentle chime sound"
+    class="fixed top-4 right-4 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur border border-amber-200/80 text-xs font-medium text-amber-900 shadow-sm hover:bg-amber-50 transition cursor-pointer">
+    <span id="soundIcon">🔊</span>
+    <span id="soundLabel">Sound On</span>
+  </button>
+
+  <!-- Stage 1: Sealed Envelope -->
+  <main id="envelopeStage" class="w-full max-w-md mx-auto text-center">
+    <div class="bg-[#fffdf9] paper-grain border border-amber-200/80 rounded-3xl shadow-xl shadow-amber-900/10 p-7 sm:p-10 relative overflow-hidden">
+      <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-amber-100/50 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-yellow-100/60 blur-2xl pointer-events-none"></div>
+
+      <p class="text-xs uppercase tracking-[0.22em] text-amber-800/70 font-medium mb-3">A little something</p>
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#3f2a1d] mb-2">
+        For <span id="envToName">Sneha</span>
+      </h1>
+      <p class="text-sm text-[#785a46] mb-8">From <span id="envFromName">Adi</span></p>
+
+      <!-- Envelope Illustration -->
+      <div class="relative mx-auto w-56 h-40 mb-8 float-slow">
+        <svg viewBox="0 0 240 170" class="w-full h-full drop-shadow-md" aria-hidden="true">
+          <rect x="12" y="24" width="216" height="134" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <path d="M14 154 L120 88 L226 154" fill="#fde68a" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M14 28 L120 102 L226 28" fill="#fef9c3" stroke="#d97706" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="120" cy="96" r="22" fill="#b45309" />
+          <circle cx="120" cy="96" r="18" fill="#d97706" />
+          <text x="120" y="103" text-anchor="middle" font-size="18">🌻</text>
+        </svg>
+      </div>
+
+      <button id="openBtn" type="button"
+        class="pulse-seal w-full sm:w-auto px-8 py-3.5 rounded-full bg-amber-600 hover:bg-amber-700 active:scale-[0.98] text-white font-medium text-sm tracking-wide shadow-md shadow-amber-700/20 transition cursor-pointer">
+        Tap to open your bouquet
+      </button>
+    </div>
+  </main>
+
+  <!-- Stage 2: Blooming Bouquet & Message -->
+  <section id="bouquetStage" class="hidden w-full max-w-lg mx-auto">
+    <div class="bg-[#fffdf9] paper-grain border border-amber-200/80 rounded-3xl shadow-xl shadow-amber-900/10 p-6 sm:p-9 relative overflow-hidden">
+      <div class="text-center mb-4 fade-up-1">
+        <p class="text-xs uppercase tracking-[0.2em] text-amber-800/70 font-medium">For <span id="cardToName">Sneha</span>, from <span id="cardFromName">Adi</span></p>
+      </div>
+
+      <!-- Custom Blooming Sunflower & Daisy Bouquet SVG -->
+      <div class="w-60 h-60 sm:w-64 sm:h-64 mx-auto mb-5 bloom-in">
+        <svg viewBox="0 0 260 260" class="w-full h-full drop-shadow-sm" role="img" aria-label="A bouquet of sunflowers and white daisies wrapped in kraft paper">
+          <polygon points="75,135 185,135 148,238 112,238" fill="#d6b48a" />
+          <path d="M130 155 Q128 115 130 82" stroke="#4d7c0f" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M126 155 Q102 125 88 102" stroke="#65a30d" stroke-width="4.5" fill="none" stroke-linecap="round" />
+          <path d="M134 155 Q158 125 172 104" stroke="#65a30d" stroke-width="4.5" fill="none" stroke-linecap="round" />
+          <ellipse cx="95" cy="128" rx="14" ry="7" transform="rotate(-32 95 128)" fill="#65a30d" />
+          <ellipse cx="165" cy="126" rx="14" ry="7" transform="rotate(30 165 126)" fill="#4d7c0f" />
+          <ellipse cx="130" cy="136" rx="13" ry="6" transform="rotate(-15 130 136)" fill="#84cc16" />
+
+          <!-- Left White Daisy -->
+          <g transform="translate(82, 102)">
+            <g fill="#ffffff" stroke="#e5e7eb" stroke-width="0.8">
+              <ellipse cx="0" cy="-14" rx="4.5" ry="9" />
+              <ellipse cx="0" cy="14" rx="4.5" ry="9" />
+              <ellipse cx="-14" cy="0" rx="9" ry="4.5" />
+              <ellipse cx="14" cy="0" rx="9" ry="4.5" />
+              <ellipse cx="-10" cy="-10" rx="4.5" ry="9" transform="rotate(-45 -10 -10)" />
+              <ellipse cx="10" cy="-10" rx="4.5" ry="9" transform="rotate(45 10 -10)" />
+              <ellipse cx="-10" cy="10" rx="4.5" ry="9" transform="rotate(45 -10 10)" />
+              <ellipse cx="10" cy="10" rx="4.5" ry="9" transform="rotate(-45 10 10)" />
+            </g>
+            <circle cx="0" cy="0" r="7" fill="#f59e0b" />
+          </g>
+
+          <!-- Right White Daisy -->
+          <g transform="translate(178, 106)">
+            <g fill="#ffffff" stroke="#e5e7eb" stroke-width="0.8">
+              <ellipse cx="0" cy="-13" rx="4.2" ry="8.5" />
+              <ellipse cx="0" cy="13" rx="4.2" ry="8.5" />
+              <ellipse cx="-13" cy="0" rx="8.5" ry="4.2" />
+              <ellipse cx="13" cy="0" rx="8.5" ry="4.2" />
+              <ellipse cx="-9" cy="-9" rx="4.2" ry="8.5" transform="rotate(-45 -9 -9)" />
+              <ellipse cx="9" cy="-9" rx="4.2" ry="8.5" transform="rotate(45 9 -9)" />
+              <ellipse cx="-9" cy="9" rx="4.2" ry="8.5" transform="rotate(45 -9 9)" />
+              <ellipse cx="9" cy="9" rx="4.2" ry="8.5" transform="rotate(-45 9 9)" />
+            </g>
+            <circle cx="0" cy="0" r="6.5" fill="#f59e0b" />
+          </g>
+
+          <!-- Left Sunflower -->
+          <g transform="translate(104, 82) scale(0.88)">
+            <g fill="#facc15" stroke="#eab308" stroke-width="0.6">
+              <ellipse cx="0" cy="-22" rx="6" ry="13" />
+              <ellipse cx="0" cy="22" rx="6" ry="13" />
+              <ellipse cx="-22" cy="0" rx="13" ry="6" />
+              <ellipse cx="22" cy="0" rx="13" ry="6" />
+              <ellipse cx="-15.5" cy="-15.5" rx="6" ry="13" transform="rotate(-45 -15.5 -15.5)" />
+              <ellipse cx="15.5" cy="-15.5" rx="6" ry="13" transform="rotate(45 15.5 -15.5)" />
+              <ellipse cx="-15.5" cy="15.5" rx="6" ry="13" transform="rotate(45 -15.5 15.5)" />
+              <ellipse cx="15.5" cy="15.5" rx="6" ry="13" transform="rotate(-45 15.5 15.5)" />
+            </g>
+            <circle cx="0" cy="0" r="13" fill="#78350f" />
+            <circle cx="0" cy="0" r="9.5" fill="#451a03" />
+          </g>
+
+          <!-- Right Sunflower -->
+          <g transform="translate(158, 86) scale(0.85)">
+            <g fill="#fbbf24" stroke="#d97706" stroke-width="0.6">
+              <ellipse cx="0" cy="-22" rx="6" ry="13" />
+              <ellipse cx="0" cy="22" rx="6" ry="13" />
+              <ellipse cx="-22" cy="0" rx="13" ry="6" />
+              <ellipse cx="22" cy="0" rx="13" ry="6" />
+              <ellipse cx="-15.5" cy="-15.5" rx="6" ry="13" transform="rotate(-45 -15.5 -15.5)" />
+              <ellipse cx="15.5" cy="-15.5" rx="6" ry="13" transform="rotate(45 15.5 -15.5)" />
+              <ellipse cx="-15.5" cy="15.5" rx="6" ry="13" transform="rotate(45 -15.5 15.5)" />
+              <ellipse cx="15.5" cy="15.5" rx="6" ry="13" transform="rotate(-45 15.5 15.5)" />
+            </g>
+            <circle cx="0" cy="0" r="13" fill="#78350f" />
+            <circle cx="0" cy="0" r="9.5" fill="#451a03" />
+          </g>
+
+          <!-- Center Hero Sunflower -->
+          <g transform="translate(130, 62)">
+            <g fill="#facc15" stroke="#eab308" stroke-width="0.7">
+              <ellipse cx="0" cy="-25" rx="6.5" ry="15" />
+              <ellipse cx="0" cy="25" rx="6.5" ry="15" />
+              <ellipse cx="-25" cy="0" rx="15" ry="6.5" />
+              <ellipse cx="25" cy="0" rx="15" ry="6.5" />
+              <ellipse cx="-18" cy="-18" rx="6.5" ry="15" transform="rotate(-45 -18 -18)" />
+              <ellipse cx="18" cy="-18" rx="6.5" ry="15" transform="rotate(45 18 -18)" />
+              <ellipse cx="-18" cy="18" rx="6.5" ry="15" transform="rotate(45 -18 18)" />
+              <ellipse cx="18" cy="18" rx="6.5" ry="15" transform="rotate(-45 18 18)" />
+              <ellipse cx="-9.5" cy="-23" rx="5.5" ry="13" transform="rotate(-22 -9.5 -23)" fill="#fde047" />
+              <ellipse cx="9.5" cy="-23" rx="5.5" ry="13" transform="rotate(22 9.5 -23)" fill="#fde047" />
+              <ellipse cx="-23" cy="-9.5" rx="13" ry="5.5" transform="rotate(22 -23 -9.5)" fill="#fde047" />
+              <ellipse cx="23" cy="-9.5" rx="13" ry="5.5" transform="rotate(-22 23 -9.5)" fill="#fde047" />
+            </g>
+            <circle cx="0" cy="0" r="15" fill="#78350f" />
+            <circle cx="0" cy="0" r="11" fill="#451a03" />
+            <circle cx="-3" cy="-3" r="1.3" fill="#b45309" />
+            <circle cx="4" cy="-2" r="1.3" fill="#b45309" />
+            <circle cx="0" cy="4" r="1.3" fill="#b45309" />
+          </g>
+
+          <polygon points="72,140 130,158 188,140 150,238 110,238" fill="#e7cfa9" stroke="#caa775" stroke-width="1.5" />
+          <path d="M104 202 Q130 212 156 202" stroke="#b45309" stroke-width="6" fill="none" stroke-linecap="round" />
+          <circle cx="130" cy="207" r="6" fill="#92400e" />
+          <path d="M130 207 Q114 196 112 212 Q122 214 130 207 Z" fill="#b45309" />
+          <path d="M130 207 Q146 196 148 212 Q138 214 130 207 Z" fill="#b45309" />
+        </svg>
+      </div>
+
+      <!-- Message Card -->
+      <div class="bg-amber-50/70 border border-amber-200/70 rounded-2xl p-5 sm:p-6 mb-6 fade-up-2">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-amber-800/70 font-semibold mb-2">These are for you</p>
+        <p id="messageText" class="font-serif-display text-xl sm:text-2xl leading-relaxed text-[#3f2a1d] italic">
+        </p>
+        <p class="text-right text-sm font-medium text-amber-900 mt-4">— <span id="sigName">Adi</span></p>
+      </div>
+
+      <!-- Interactive Reaction -->
+      <div class="text-center fade-up-3">
+        <div id="reactionControls" class="flex flex-wrap items-center justify-center gap-3">
+          <button id="smileBtn" type="button"
+            class="px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 active:scale-[0.98] text-white text-sm font-medium shadow-sm transition cursor-pointer">
+            This made me smile 🌻
+          </button>
+          <button id="replayBtn" type="button"
+            class="px-4 py-2.5 rounded-full bg-white hover:bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium transition cursor-pointer">
+            Replay bloom
+          </button>
+        </div>
+
+        <p id="reactionReply" class="hidden mt-4 text-sm text-amber-900 bg-amber-100/70 border border-amber-200 rounded-xl px-4 py-3"></p>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-amber-900/50 mt-5">Made with warmth by <span id="footerName">Adi</span></p>
+  </section>
+
+  <script>
+    // =========================================================
+    // EDIT YOUR NAMES & MESSAGE HERE BEFORE UPLOADING TO GITHUB
+    // =========================================================
+    const CONFIG = {
+      toName: "Sristy",
+      fromName: "Adi",
+      message:
+        "Hello ji, consider these sunflowers my official peace offering (and a very cute bribe). I'm sorry for being a little annoying, and since real flowers fade too fast, I got you ones that stay...mostly so you have a permanent reminder that I'm trying to earn that smile back.",
+      smileReply: "Mission accomplished. Hope the rest of your day is just as bright as you are! ☀️"
+    };
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playGentleChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + idx * 0.12 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.12 + 0.65);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.12);
+          osc.stop(audioCtx.currentTime + idx * 0.12 + 0.7);
+        });
+      } catch (_) {}
+    }
+
+    function burstSunflowers() {
+      if (typeof confetti !== "function") return;
+      confetti({
+        particleCount: 55,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ["#facc15", "#f59e0b", "#ffffff", "#84cc16"]
+      });
+    }
+
+    function applyConfig() {
+      document.title = `For ${CONFIG.toName} — From ${CONFIG.fromName}`;
+      document.getElementById("envToName").textContent = CONFIG.toName;
+      document.getElementById("envFromName").textContent = CONFIG.fromName;
+      document.getElementById("cardToName").textContent = CONFIG.toName;
+      document.getElementById("cardFromName").textContent = CONFIG.fromName;
+      document.getElementById("sigName").textContent = CONFIG.fromName;
+      document.getElementById("footerName").textContent = CONFIG.fromName;
+      document.getElementById("messageText").textContent = `“${CONFIG.message}”`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyConfig();
+
+      const soundToggle = document.getElementById("soundToggle");
+      const soundIcon = document.getElementById("soundIcon");
+      const soundLabel = document.getElementById("soundLabel");
+      const envelopeStage = document.getElementById("envelopeStage");
+      const bouquetStage = document.getElementById("bouquetStage");
+      const openBtn = document.getElementById("openBtn");
+      const smileBtn = document.getElementById("smileBtn");
+      const replayBtn = document.getElementById("replayBtn");
+      const reactionReply = document.getElementById("reactionReply");
+
+      soundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+        soundLabel.textContent = soundEnabled ? "Sound On" : "Muted";
+      });
+
+      openBtn.addEventListener("click", () => {
+        envelopeStage.classList.add("hidden");
+        bouquetStage.classList.remove("hidden");
+        playGentleChime();
+        burstSunflowers();
+      });
+
+      smileBtn.addEventListener("click", () => {
+        playGentleChime();
+        burstSunflowers();
+        reactionReply.textContent = CONFIG.smileReply;
+        reactionReply.classList.remove("hidden");
+        smileBtn.textContent = "Smile sent 💛";
+      });
+
+      replayBtn.addEventListener("click", () => {
+        reactionReply.classList.add("hidden");
+        smileBtn.textContent = "This made me smile 🌻";
+        bouquetStage.classList.add("hidden");
+        envelopeStage.classList.remove("hidden");
+      });
+    });
+  </script>
+</body>
+</html>
